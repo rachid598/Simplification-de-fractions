@@ -2,11 +2,13 @@
     "name": "Frac-Strike — Simplification de fractions",
     "short_name": "Frac-Strike",
     "description": "Maîtrise la simplification de fractions avec ce jeu interactif !",
-    "start_url": "/index.html",
+    "start_url": "./",
+    "scope": "./",
+    "version": "1.1.0",
     "display": "standalone",
-    "orientation": "portrait",
+    "orientation": "any",
     "background_color": "#f5f3ee",
-    "theme_color": "#4361ee",
+    "theme_color": "#5046e5",
     "lang": "fr",
     "icons": [
         {

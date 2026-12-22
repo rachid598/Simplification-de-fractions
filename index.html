@@ -2,17 +2,14 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-    <meta name="theme-color" content="#4361ee">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#5046e5">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="description" content="Frac-Strike — Simplifie les fractions !">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
     <link rel="apple-touch-icon" href="icons/icon-192.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Patrick+Hand&display=swap" rel="stylesheet">
     <title>Frac-Strike</title>
 <style>
 /* ============================================================
@@ -34,7 +31,7 @@
     --radius:12px;
     --radius-lg:20px;
     --font:'Nunito','Segoe UI',system-ui,sans-serif;
-    --font-frac:'Patrick Hand',cursive;
+    --font-frac:'Segoe UI',system-ui,sans-serif;
     --shadow-sm:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.06);
     --shadow-md:0 4px 12px rgba(0,0,0,.1),0 2px 4px rgba(0,0,0,.06);
     --shadow-lg:0 10px 30px rgba(0,0,0,.12),0 4px 8px rgba(0,0,0,.06);
@@ -52,9 +49,12 @@ input{font-family:var(--font);outline:none;border:none}
    APP CONTAINER & SCREENS
    ============================================================ */
 #app{width:100%;height:100%;max-width:480px;margin:0 auto;position:relative;overflow:hidden}
-.screen{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;pointer-events:none;transform:translateY(16px);transition:opacity .35s,transform .35s}
-.screen.active{opacity:1;pointer-events:auto;transform:translateY(0)}
 
+.screen{display:none;position:absolute;inset:0;flex-direction:column}
+.screen.active{display:flex}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #1346ae;outline-offset:3px}
+button,input,select{touch-action:manipulation}
 /* ============================================================
    WELCOME SCREEN
    ============================================================ */
@@ -173,12 +173,6 @@ input{font-family:var(--font);outline:none;border:none}
 .progress-dot{width:8px;height:8px;border-radius:50%;background:var(--bg-surface);transition:background .3s,transform .3s}
 .progress-dot.done{background:var(--success)}
 .progress-dot.perfect-dot{background:var(--accent)}
-.progress-dot.current{background:var(--primary);transform:scale(1.35)}
-
-/* --- Help FAB --- */
-.btn-help{position:absolute;bottom:42px;right:14px;width:40px;height:40px;border-radius:50%;background:var(--bg-card);color:var(--accent);font-size:1.1rem;font-weight:800;box-shadow:0 3px 12px rgba(0,0,0,.1);display:flex;align-items:center;justify-content:center;z-index:10;transition:transform .12s}
-.btn-help:active{transform:scale(.9)}
-
 /* ============================================================
    RESULT / CERTIFICATE SCREEN
    ============================================================ */
@@ -216,14 +210,6 @@ input{font-family:var(--font);outline:none;border:none}
 .result-actions{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;max-width:260px;margin-top:10px}
 .cert-note{font-size:.72rem;color:var(--text-dim);font-style:italic;text-align:center;margin-top:4px}
 
-/* ============================================================
-   HELP MODAL
-   ============================================================ */
-.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
-.modal.open{opacity:1;pointer-events:auto}
-.modal-overlay{position:absolute;inset:0;background:rgba(0,0,0,.35)}
-.modal-content{position:relative;width:90%;max-width:380px;max-height:82vh;overflow-y:auto;background:var(--bg-card);border-radius:var(--radius-lg);padding:22px 16px;box-shadow:0 10px 35px rgba(0,0,0,.12);transform:translateY(16px);transition:transform .25s}
-.modal.open .modal-content{transform:translateY(0)}
 .modal-close{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--bg-surface);color:var(--text-dim);font-size:.85rem;display:flex;align-items:center;justify-content:center}
 .modal-title{font-size:1rem;font-weight:800;margin-bottom:12px;text-align:center}
 .rules-grid{display:flex;flex-direction:column;gap:8px}
@@ -272,6 +258,129 @@ input{font-family:var(--font);outline:none;border:none}
     .numpad{gap:3px;max-width:190px}
 }
 .hidden{display:none!important}
+
+/* Accueil et profils */
+#welcomeScreen{justify-content:flex-start;gap:15px;padding:20px 16px}
+#welcomeScreen>*{flex-shrink:0}
+.welcome-header{margin-top:auto}
+.welcome-title{font-size:clamp(1.95rem,9vw,2.55rem);color:#182750}
+.welcome-sub{color:#53617a;font-size:.92rem}
+.student-form,.level-selector,.actions,.records{max-width:354px;width:100%}
+.student-form{gap:9px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.row .form-field{flex:1;min-width:0}
+.form-input{width:100%;min-width:0;padding:9px 10px;font:600 1rem var(--font);border:1px solid #d5d8e1}
+.form-label,.section-title,.level-desc{color:#495673}
+.link{background:none;color:#4237c0;font-size:.83rem;font-weight:700;padding:5px 0}
+#profile{flex:1;width:0;font-size:.9rem}
+#guest{display:flex;align-items:center;gap:6px;color:#425169;font-size:.85rem;cursor:pointer}
+#guest input{accent-color:var(--primary);width:17px;height:17px}
+.level-card{min-width:0;border-color:#e4e3e3;color:var(--text);padding:9px 2px}
+.level-desc{font-size:.72rem}
+.actions{display:grid;gap:10px}
+.actions .btn-primary,.actions .btn-secondary{max-width:none;letter-spacing:0;border-radius:16px;padding:13px;font-size:1.04rem}
+#decisionBtn{background:#e2f6f0;color:#095e4e;border:1px solid #88c8b7;box-shadow:var(--shadow-sm)}
+.mode-note{font-size:.76rem;display:block;font-weight:500;line-height:1.5;margin-top:3px}
+.records{background:white;border:1px solid #dfdfde;border-radius:14px;padding:11px 12px;color:#424d66;font-size:.8rem}
+.records p{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.records p+p{border-top:1px solid #ececf4;padding-top:7px;margin-top:7px}
+.records b{color:#4037ac}
+.bottom{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:auto;font-size:.74rem;color:#596580}
+#storageNotice{position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff2cf;color:#702f04;font-size:.8rem;padding:6px;text-align:center}
+/* Aire de jeu */
+.game-header{gap:6px;padding:6px 10px}
+.game-header button{min-height:36px;min-width:36px;border-radius:11px;background:#eeedfc;color:#4438b8;font-weight:800;font-size:1rem}
+.score-value{color:#a75302}
+#comboBadge{font-size:.77rem}
+.game-body{overflow-y:auto}
+.prompt{font-size:.98rem;font-weight:750;text-align:center;color:#293763;padding:12px 8px 0}
+.chain-scroll{min-height:132px}
+.chain{margin:auto}
+.chain-frac{font-variant-numeric:tabular-nums}
+.cf-num,.cf-den{font-size:clamp(1.65rem,7vw,2.4rem)}
+.feedback-zone{flex-direction:column;gap:4px;padding:6px 10px;min-height:76px}
+.feedback{color:#3a4676;line-height:1.4;font-size:.93rem}
+.feedback.hint,.feedback.perfect{color:#93450a}
+.feedback.success{color:#03644d}
+.feedback.error{color:#b32222}
+#hintBtn{padding:7px 14px;border:1px solid #d9d5f4;border-radius:16px;background:white;color:#4536bc;font-weight:700;font-size:.82rem}
+.numpad{max-width:300px;gap:7px}
+.numpad-btn{height:clamp(41px,6.6vh,60px)}
+.numpad-btn.btn-clear{color:#8e4600}
+.progress-bar{padding:12px}
+.progress-dot.current{background:var(--primary);transform:scale(1.35)}
+.progress-dot.retry{background:#d57612}
+#dataModal p{font-size:.92rem;margin-bottom:10px}
+#importResult{font-size:.9rem;color:#165c50}
+#decisionPanel{width:100%;margin:auto 0 0;padding:10px 16px;flex-shrink:0}
+#decisionChoices{display:flex;gap:8px;max-width:390px;margin:auto}
+#decisionPanel button{border-radius:16px;padding:16px 5px;flex:1;font-size:1rem;color:#fff;font-weight:750;background:var(--primary)}
+#decisionPanel #stopBtn{background:#06765d}
+#nextBtn{display:block;width:100%;max-width:360px;margin:auto}
+#reason{color:#253861;background:white;box-shadow:var(--shadow-sm);border-radius:14px;padding:14px;margin:0 auto 12px;text-align:center;line-height:1.5;font-size:.96rem;max-width:390px}
+#gameScreen.decision .chain{font-size:2rem}
+#gameScreen.decision .chain-frac{padding:14px 26px}
+#gameScreen.decision .cf-num,#gameScreen.decision .cf-den{font-size:clamp(2rem,10vw,3.8rem)}
+#gameScreen.decision .chain-scroll{min-height:175px}
+#gameScreen.paused *{animation-play-state:paused!important}
+.cert-student,.history-title{overflow-wrap:anywhere}
+.cert-stats .stat-hl{color:#08634b}
+.cert-stats{color:#425169;gap:4px;width:100%;font-size:.88rem}
+.cert-stats>div{display:flex;justify-content:space-between;gap:8px}
+.cert-stars{color:#cd6806}
+.cert-score-value{background:none;color:#9a4700;-webkit-text-fill-color:currentColor}
+.mini-chain-card{display:block;flex-shrink:0;color:#465474;font-size:.83rem;overflow-wrap:anywhere}
+.mini-chain{justify-content:center;padding:5px 2px}
+.mini-chain .chain-frac{font-size:.9rem;flex-shrink:0}
+.mini-chain .cf-num,.mini-chain .cf-den{font-size:1rem}
+.mini-chain .chain-eq{font-size:1rem}
+.chain-note{display:block;line-height:1.45;color:#334a6a;margin:4px 0}
+#resultScreen>*{flex-shrink:0}
+#resultScreen{padding-bottom:32px}
+#resultScreen .result-actions{flex-direction:row;max-width:360px}
+#resultScreen .result-actions button{padding:12px 5px}
+dialog{position:fixed;inset:0;margin:auto;background:white;width:min(92vw,425px);max-height:88dvh;border:0;border-radius:18px;padding:23px 15px;color:var(--text);box-shadow:var(--shadow-lg);overflow:auto}
+dialog::backdrop{background:#101a37a3}
+.modal-title{padding:0 24px;color:#273865;outline:none}
+.modal-close{width:34px;height:34px;color:#20335a}
+.rule-text{font-size:.85rem;color:#364862}
+.rule-bubble .rule-divisor{color:#4239b8}
+.history-entry{padding:11px 3px;border-top:1px solid #dddfe5;font-size:.88rem}
+.history-entry summary{cursor:pointer;font-weight:700}
+.history-entry small{color:#475873;font-size:.8rem}
+@media(max-height:700px){
+ #welcomeScreen{padding:12px;gap:10px}
+ .welcome-title{font-size:1.8rem}
+ .prompt{padding-top:6px;font-size:.9rem}
+ .feedback-zone{min-height:62px;padding:4px 8px}
+ .feedback{font-size:.85rem}
+ .numpad{gap:4px}
+ .numpad-btn{height:40px}
+ .progress-bar{padding:6px}
+ .actions .btn-primary,.actions .btn-secondary{padding:9px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #app{max-width:860px}
+ #gameScreen .game-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(192px,1fr);
+   grid-template-rows:auto minmax(108px,1fr) auto;grid-template-areas:"ask input" "chain pad" "feedback pad";align-items:center}
+ .prompt{grid-area:ask;padding:3px;font-size:.83rem}
+ .chain-scroll,#gameScreen.decision .chain-scroll{grid-area:chain;align-self:stretch;min-height:105px;min-width:0;padding:0 8px}
+ .chain-frac,#gameScreen.decision .chain-frac{padding:4px 6px}
+ .cf-num,.cf-den,#gameScreen.decision .cf-num,#gameScreen.decision .cf-den{font-size:1.5rem;padding:0 3px}
+ .feedback-zone{grid-area:feedback;min-height:40px;padding:2px 6px}
+ .feedback{font-size:.8rem}
+ #hintBtn{padding:4px 10px}
+ .divisor-area{grid-area:input;padding:0 6px}
+ .numpad-area{grid-area:pad;padding:0 8px}
+ .numpad-btn{height:clamp(34px,11.8dvh,48px)}
+ #decisionPanel{grid-column:2;grid-row:1/4;padding:6px;margin:auto}
+ #decisionChoices{flex-direction:column}
+ #decisionPanel button{padding:10px}
+ #reason{font-size:.83rem;line-height:1.4;padding:9px;margin-bottom:8px}
+ .progress-bar{padding:4px}
+ .game-header{padding:3px 9px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
@@ -284,13 +393,23 @@ input{font-family:var(--font);outline:none;border:none}
             <p class="welcome-sub">Simplifie les fractions !</p>
         </div>
         <div class="student-form">
+            <div class="row" id="profileRow" hidden>
+                <select id="profile" class="form-input" aria-label="Profil sur cet appareil"></select>
+                <button class="link" id="changeBtn">Changer d’élève</button>
+            </div>
+            <div class="row" id="identity">
             <div class="form-field">
                 <label class="form-label" for="studentName">Pr&eacute;nom</label>
-                <input type="text" id="studentName" class="form-input" placeholder="Ton pr&eacute;nom" autocomplete="given-name" maxlength="30">
+                <input type="text" id="studentName" class="form-input" placeholder="Ton pr&eacute;nom" autocomplete="off" maxlength="30">
             </div>
             <div class="form-field">
                 <label class="form-label" for="studentClass">Classe</label>
-                <input type="text" id="studentClass" class="form-input" placeholder="Ex : 5&egrave;me B" autocomplete="off" maxlength="20">
+                <input type="text" id="studentClass" class="form-input" placeholder="Ex : 5e B" autocomplete="off" maxlength="20">
+            </div>
+            </div>
+            <div class="row">
+                <label id="guest"><input type="checkbox" id="guestMode"> Jouer en invité</label>
+                <button class="link" id="historyBtn" hidden>Mon historique</button>
             </div>
         </div>
         <div class="level-selector">
@@ -299,12 +418,12 @@ input{font-family:var(--font);outline:none;border:none}
                 <button class="level-card selected" data-level="1">
                     <span class="level-badge">1</span>
                     <span class="level-name">D&eacute;butant</span>
-                    <span class="level-desc">Tables 2-10</span>
+                    <span class="level-desc">Petits nombres</span>
                 </button>
                 <button class="level-card" data-level="2">
                     <span class="level-badge">2</span>
                     <span class="level-name">Expert</span>
-                    <span class="level-desc">10, 25, 50</span>
+                    <span class="level-desc">Grands facteurs</span>
                 </button>
                 <button class="level-card" data-level="3">
                     <span class="level-badge">3</span>
@@ -313,35 +432,30 @@ input{font-family:var(--font);outline:none;border:none}
                 </button>
             </div>
         </div>
-        <button id="playBtn" class="btn-primary">JOUER</button>
-        <div class="high-scores" id="highScores"></div>
+        <div class="actions">
+            <button id="playBtn" class="btn-primary">Simplifier les fractions<span class="mode-note">10 fractions · Trouve un diviseur commun</span></button>
+            <button id="decisionBtn" class="btn-secondary">Je simplifie ou je m’arrête ?<span class="mode-note">10 décisions · Une explication à chaque fois</span></button>
+        </div>
+        <div id="highScores" class="records" hidden></div>
+        <div class="bottom"><span>Frac-Strike 1.1.0</span><button class="link" id="dataBtn">Mes données</button></div>
     </div>
 
-    <!-- ==================== GAME ==================== -->
-    <div id="gameScreen" class="screen">
+    <div id="gameScreen" class="screen" tabindex="-1">
         <div class="game-header">
-            <div class="header-left">
-                <span class="score-label">Score</span>
-                <span class="score-value" id="scoreValue">0</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:6px">
-                <div class="combo-badge" id="comboBadge"><span id="comboValue">x1</span></div>
-            </div>
-            <div class="header-right">
-                <span id="roundValue">1</span><span class="round-total">/10</span>
-                <button id="soundBtn" class="btn-icon" title="Son"><span id="soundIcon">&#128266;</span></button>
-            </div>
+            <button id="quitBtn" aria-label="Retour au menu" title="Retour au menu">←</button>
+            <div class="header-left"><span class="score-label">Score</span><span class="score-value" id="scoreValue">0</span></div>
+            <div class="combo-badge" id="comboBadge"><span id="comboValue">×1</span></div>
+            <div><span id="roundValue">1</span><span class="round-total">/10</span></div>
+            <button id="soundBtn" aria-label="Son" aria-pressed="true"><span id="soundIcon">🔊</span></button>
+            <button id="helpBtn" aria-label="Aide" aria-haspopup="dialog">?</button>
         </div>
-
         <div class="game-body">
-            <div class="feedback-zone"><div class="feedback" id="feedback"></div></div>
-
-            <!-- Equality chain (scrollable) -->
-            <div class="chain-scroll" id="chainScroll">
-                <div class="chain" id="chain"></div>
+            <div id="prompt" class="prompt"></div>
+            <div class="chain-scroll" id="chainScroll"><div class="chain" id="chain" aria-live="polite"></div></div>
+            <div class="feedback-zone">
+                <div class="feedback" id="feedback" role="status"></div>
+                <button id="hintBtn">Un indice</button>
             </div>
-
-            <!-- Divisor display -->
             <div class="divisor-area">
                 <div class="divisor-display">
                     <span class="divisor-label">Divise par :</span>
@@ -361,19 +475,25 @@ input{font-family:var(--font);outline:none;border:none}
                     <button class="numpad-btn" data-digit="7">7</button>
                     <button class="numpad-btn" data-digit="8">8</button>
                     <button class="numpad-btn" data-digit="9">9</button>
-                    <button class="numpad-btn btn-clear" data-action="clear">C</button>
+                    <button class="numpad-btn btn-clear" aria-label="Effacer" data-action="clear">C</button>
                     <button class="numpad-btn" data-digit="0">0</button>
-                    <button class="numpad-btn btn-validate" data-action="validate">&#10003;</button>
+                    <button class="numpad-btn btn-validate" aria-label="Valider" data-action="validate">&#10003;</button>
                 </div>
             </div>
+            <div id="decisionPanel" hidden>
+                <div id="decisionChoices">
+                    <button id="simplifyBtn">Je simplifie</button>
+                    <button id="stopBtn">Je m’arrête</button>
+                </div>
+                <div id="reason" role="status" hidden></div>
+                <button id="nextBtn" hidden>Continuer</button>
+            </div>
         </div>
-
         <div class="progress-bar" id="progressBar"></div>
-        <button id="helpBtn" class="btn-help" aria-label="Aide">?</button>
     </div>
 
     <!-- ==================== RESULT / CERTIFICATE ==================== -->
-    <div id="resultScreen" class="screen">
+    <div id="resultScreen" tabindex="-1" class="screen">
         <div class="certificate" id="certificate">
             <div class="cert-badge" id="certBadge">&#127942;</div>
             <h2 class="cert-title" id="certTitle">Certificat de r&eacute;ussite</h2>
@@ -396,480 +516,37 @@ input{font-family:var(--font);outline:none;border:none}
         <p class="cert-note">Montre cet &eacute;cran &agrave; ton prof !</p>
     </div>
 
-    <!-- ==================== HELP MODAL ==================== -->
-    <div id="helpModal" class="modal">
-        <div class="modal-overlay"></div>
-        <div class="modal-content">
-            <button class="modal-close" id="closeHelp" aria-label="Fermer">&#10005;</button>
-            <h2 class="modal-title">Crit&egrave;res de divisibilit&eacute;</h2>
+    <dialog id="helpModal" aria-labelledby="helpTitle">
+        <button class="modal-close" id="closeHelp" aria-label="Fermer">×</button>
+        <h2 tabindex="-1" id="helpTitle" class="modal-title">Critères de divisibilité</h2>
             <div class="rules-grid">
                 <div class="rule-bubble color-blue"><div class="rule-divisor">&divide; 2</div><div class="rule-text">Le dernier chiffre est <strong>pair</strong> (0, 2, 4, 6, 8)</div></div>
                 <div class="rule-bubble color-green"><div class="rule-divisor">&divide; 3</div><div class="rule-text">La <strong>somme des chiffres</strong> est divisible par 3</div></div>
                 <div class="rule-bubble color-orange"><div class="rule-divisor">&divide; 5</div><div class="rule-text">Le dernier chiffre est <strong>0</strong> ou <strong>5</strong></div></div>
                 <div class="rule-bubble color-purple"><div class="rule-divisor">&divide; 9</div><div class="rule-text">La <strong>somme des chiffres</strong> est divisible par 9</div></div>
                 <div class="rule-bubble color-red"><div class="rule-divisor">&divide; 10</div><div class="rule-text">Le dernier chiffre est <strong>0</strong></div></div>
-            </div>
+            <div class="rule-bubble"><div class="rule-divisor">÷ 7</div><div class="rule-text">Retire le double du chiffre des unités au nombre restant. Le résultat doit être un multiple de 7. Pour 91, on obtient 9 − 2 × 1 = 7.</div></div>
+            <div class="rule-bubble"><div class="rule-divisor">÷ 11</div><div class="rule-text">Alterne + et − entre les chiffres. Le résultat doit être nul ou multiple de 11. Pour 132, on obtient 1 − 3 + 2 = 0.</div></div>
+            <div class="rule-bubble"><div class="rule-divisor">÷ 13</div><div class="rule-text">Ajoute quatre fois le chiffre des unités au nombre restant. Le résultat doit être un multiple de 13. Pour 52, on obtient 5 + 4 × 2 = 13.</div></div>
         </div>
-    </div>
+    </dialog>
+    <dialog id="historyModal" aria-labelledby="historyTitle">
+        <button class="modal-close" aria-label="Fermer">×</button>
+        <h2 id="historyTitle" class="modal-title history-title"></h2>
+        <div id="historyList"></div>
+    </dialog>
+    <dialog id="dataModal" aria-labelledby="dataTitle">
+        <button class="modal-close" aria-label="Fermer">×</button>
+        <h2 class="modal-title" id="dataTitle">Mes données</h2>
+        <p>Les profils et les 50 dernières parties de chacun restent dans ce navigateur. Sur un appareil partagé, utilise le mode invité pour jouer sans créer de profil.</p>
+        <p>Les anciens records restent ceux de l’appareil. Pour les transférer depuis une autre adresse, importe les données de l’ancienne version.</p>
+        <button class="link" id="importBtn">Importer une ancienne sauvegarde JSON</button>
+        <input type="file" id="legacyFile" accept=".json,application/json" hidden>
+        <div role="status" id="importResult"></div>
+    </dialog>
 </div>
-
-<script>
-/* ============================================================
-   FRAC-STRIKE v4 — Equality Chain Engine
-   ============================================================ */
-(function(){
-'use strict';
-
-/* ========== CONFIG ========== */
-var TOTAL_ROUNDS=10;
-var HINT_DELAY=8000;
-var ANIM={DECOMP:350,STRIKE:500,RESULT:400,NEXT:1400};
-
-/* ========== STATE ========== */
-var S={
-    studentName:'',studentClass:'',
-    level:1,score:0,combo:0,maxCombo:0,
-    round:0,steps:0,perfectCount:0,
-    currentNum:0,currentDen:0,originalGCD:0,
-    originalNum:0,originalDen:0,
-    animating:false,soundEnabled:true,
-    roundResults:[],currentChainSteps:[],
-    hintTimer:null,divisorInput:''
-};
-
-/* ========== DOM ========== */
-var $={};
-function cacheDom(){
-    var ids=['welcomeScreen','gameScreen','resultScreen','playBtn','replayBtn',
-        'menuBtn','chain','chainScroll','divisorDisplay','numpad',
-        'feedback','scoreValue','comboValue','comboBadge','roundValue','progressBar',
-        'helpBtn','helpModal','closeHelp','soundBtn','soundIcon',
-        'certTitle','certBadge','certStudent','certDate','certStars',
-        'finalScore','certStats','chainsRecap','highScores',
-        'studentName','studentClass','certificate'];
-    for(var i=0;i<ids.length;i++){$[ids[i]]=document.getElementById(ids[i])}
-    $.levelCards=document.querySelectorAll('.level-card');
-    $.modalOverlay=$.helpModal.querySelector('.modal-overlay');
-    $.numpadBtns=$.numpad.querySelectorAll('.numpad-btn');
-}
-
-/* ========== AUDIO ========== */
-var SFX=(function(){
-    var ctx;
-    function gc(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}
-    function t(f,d,ty,v){if(!S.soundEnabled)return;try{var c=gc(),o=c.createOscillator(),g=c.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(v||.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime);o.stop(c.currentTime+d)}catch(e){}}
-    return{
-        click:function(){t(800,.04,'square',.07)},
-        success:function(){t(523,.12);setTimeout(function(){t(659,.12)},80);setTimeout(function(){t(784,.16)},160)},
-        perfect:function(){t(523,.1);setTimeout(function(){t(659,.1)},70);setTimeout(function(){t(784,.1)},140);setTimeout(function(){t(1047,.22)},210)},
-        error:function(){t(220,.22,'sawtooth',.1)},
-        strike:function(){t(380,.12,'triangle',.08)},
-        levelUp:function(){[523,587,659,784,1047].forEach(function(f,i){setTimeout(function(){t(f,.1)},i*70)})}
-    };
-})();
-
-/* ========== MATH ========== */
-function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t=b;b=a%t;a=t}return a}
-function randInt(a,b){return Math.floor(Math.random()*(b-a+1))+a}
-function digitSum(n){var s=0;n=Math.abs(n);while(n){s+=n%10;n=Math.floor(n/10)}return s}
-
-function generateFraction(level){
-    var tn,td,f,att=0;
-    switch(level){
-        case 1:
-            do{tn=randInt(1,9);td=randInt(2,10)}while(tn>=td||gcd(tn,td)!==1);
-            f=randInt(2,Math.min(10,Math.floor(99/td)));break;
-        case 2:
-            do{tn=randInt(1,5);td=randInt(2,8)}while(tn>=td||gcd(tn,td)!==1);
-            f=[10,25,50][randInt(0,2)];break;
-        case 3:
-            do{tn=randInt(2,12);td=randInt(3,18);att++}while((tn>=td||gcd(tn,td)!==1)&&att<200);
-            if(tn>=td||gcd(tn,td)!==1){tn=3;td=7}
-            f=randInt(2,Math.min(15,Math.floor(200/td)));break;
-        default:tn=1;td=2;f=2;
-    }
-    return{num:tn*f,den:td*f,targetNum:tn,targetDen:td,pgcd:f};
-}
-
-/* ========== SCREENS ========== */
-function showScreen(id){
-    var screens=[$.welcomeScreen,$.gameScreen,$.resultScreen];
-    for(var i=0;i<screens.length;i++){screens[i].classList.remove('active')}
-    $[id].classList.add('active');
-}
-
-/* ========== FEEDBACK ========== */
-function showFeedback(msg,type,dur){
-    $.feedback.textContent=msg;$.feedback.className='feedback visible '+(type||'');
-    if(dur)setTimeout(clearFeedback,dur);
-}
-function clearFeedback(){$.feedback.className='feedback'}
-
-/* ========== PROGRESS ========== */
-function initProgress(){
-    $.progressBar.innerHTML='';
-    for(var i=0;i<TOTAL_ROUNDS;i++){var d=document.createElement('div');d.className='progress-dot';$.progressBar.appendChild(d)}
-}
-function updateProgress(){
-    var dots=$.progressBar.querySelectorAll('.progress-dot');
-    for(var i=0;i<dots.length;i++){
-        dots[i].className='progress-dot';
-        if(i<S.round-1){
-            dots[i].classList.add('done');
-            var r=S.roundResults[i];
-            if(r&&r.perfect)dots[i].classList.add('perfect-dot');
-        }else if(i===S.round-1){dots[i].classList.add('current')}
-    }
-}
-
-/* ========== SCORE & COMBO ========== */
-function addScore(pts){
-    var m=Math.max(1,S.combo);S.score+=pts*m;
-    $.scoreValue.textContent=S.score;
-    $.scoreValue.classList.remove('bump');void $.scoreValue.offsetWidth;$.scoreValue.classList.add('bump');
-}
-function incCombo(){S.combo++;if(S.combo>S.maxCombo)S.maxCombo=S.combo;updateCombo()}
-function resetCombo(){S.combo=0;updateCombo()}
-function updateCombo(){
-    $.comboValue.textContent='x'+Math.max(1,S.combo);
-    $.comboBadge.className='combo-badge';
-    if(S.combo>=5)$.comboBadge.classList.add('fire');
-    else if(S.combo>=3)$.comboBadge.classList.add('hot');
-}
-
-/* ========== CHAIN BUILDING ========== */
-function clearChain(){$.chain.innerHTML='';S.currentChainSteps=[]}
-
-function addChainFraction(num,den,isIrreducible){
-    var frac=document.createElement('div');
-    frac.className='chain-frac entrance'+(isIrreducible?' irreducible':'');
-    frac.innerHTML='<div class="cf-num">'+num+'</div><div class="cf-bar"></div><div class="cf-den">'+den+'</div>';
-    $.chain.appendChild(frac);
-    S.currentChainSteps.push({type:'frac',num:num,den:den,final:!!isIrreducible});
-    return frac;
-}
-
-function addChainDecomp(qNum,factor,qDen){
-    var frac=document.createElement('div');
-    frac.className='chain-frac entrance';
-    frac.innerHTML=
-        '<div class="cf-num"><span class="cf-quot">'+qNum+'</span><span class="cf-times">&times;</span><span class="cf-factor">'+factor+'</span></div>'+
-        '<div class="cf-bar"></div>'+
-        '<div class="cf-den"><span class="cf-quot">'+qDen+'</span><span class="cf-times">&times;</span><span class="cf-factor">'+factor+'</span></div>';
-    $.chain.appendChild(frac);
-    S.currentChainSteps.push({type:'decomp',factor:factor,qNum:qNum,qDen:qDen});
-    return frac;
-}
-
-function addChainEqual(){
-    var eq=document.createElement('div');
-    eq.className='chain-eq';
-    eq.textContent='=';
-    $.chain.appendChild(eq);
-}
-
-function scrollChainRight(){
-    setTimeout(function(){
-        $.chainScroll.scrollTo({left:$.chainScroll.scrollWidth,behavior:'smooth'});
-    },50);
-}
-
-/* ========== NUMPAD ========== */
-function updateDivisorDisplay(){
-    $.divisorDisplay.textContent=S.divisorInput||'?';
-    $.divisorDisplay.classList.toggle('active',S.divisorInput.length>0);
-}
-function clearDivisorInput(){S.divisorInput='';updateDivisorDisplay()}
-function appendDigit(d){
-    if(S.divisorInput.length>=3)return;
-    S.divisorInput+=d;updateDivisorDisplay();
-    clearHintTimer();clearHintState();startHintTimer();
-}
-function setNumpadEnabled(enabled){
-    for(var i=0;i<$.numpadBtns.length;i++){$.numpadBtns[i].disabled=!enabled}
-}
-
-/* ========== HINT SYSTEM ========== */
-function getHint(n,d){
-    if(n%10===0&&d%10===0)return{div:10,msg:'Les deux finissent par 0\u2026 essaie 10 !'};
-    if(n%5===0&&d%5===0)return{div:5,msg:'Ils finissent par 0 ou 5\u2026 tente le 5 !'};
-    if(n%2===0&&d%2===0)return{div:2,msg:'Les deux sont pairs\u2026 essaie 2 !'};
-    if(digitSum(n)%9===0&&digitSum(d)%9===0)return{div:9,msg:'La somme des chiffres est \u00f7 par 9 !'};
-    if(digitSum(n)%3===0&&digitSum(d)%3===0)return{div:3,msg:'La somme des chiffres est \u00f7 par 3 !'};
-    return{div:gcd(n,d),msg:'Cherche un diviseur commun\u2026'};
-}
-function startHintTimer(){clearTimeout(S.hintTimer);S.hintTimer=setTimeout(showHint,HINT_DELAY)}
-function clearHintTimer(){clearTimeout(S.hintTimer)}
-function showHint(){var h=getHint(S.currentNum,S.currentDen);showFeedback(h.msg,'hint')}
-function clearHintState(){clearFeedback()}
-
-/* ========== ANIMATION SEQUENCE ========== */
-function animateStep(div,qN,qD){
-    S.animating=true;setNumpadEnabled(false);
-
-    /* 1 — Equal sign + decomposed fraction */
-    addChainEqual();
-    var decomp=addChainDecomp(qN,div,qD);
-    scrollChainRight();
-
-    /* 2 — Strike factors */
-    setTimeout(function(){
-        var factors=decomp.querySelectorAll('.cf-factor');
-        for(var i=0;i<factors.length;i++){factors[i].classList.add('struck')}
-        SFX.strike();
-
-        /* 3 — Equal sign + simplified fraction */
-        setTimeout(function(){
-            S.currentNum=qN;S.currentDen=qD;
-            addChainEqual();
-            var isIrr=gcd(qN,qD)===1;
-            addChainFraction(qN,qD,isIrr);
-            scrollChainRight();
-
-            setTimeout(function(){
-                S.animating=false;
-                if(isIrr){
-                    endRound(S.steps===1);
-                }else{
-                    setNumpadEnabled(true);
-                    showFeedback('Continue ! Tu peux encore simplifier.','info',2500);
-                    startHintTimer();
-                }
-            },ANIM.RESULT);
-        },ANIM.STRIKE);
-    },ANIM.DECOMP);
-}
-
-/* ========== GAME FLOW ========== */
-function startGame(){
-    S.score=0;S.combo=0;S.maxCombo=0;S.round=0;S.perfectCount=0;S.roundResults=[];
-    $.scoreValue.textContent='0';updateCombo();initProgress();
-    showScreen('gameScreen');nextRound();
-}
-
-function nextRound(){
-    S.round++;
-    if(S.round>TOTAL_ROUNDS){endGame();return}
-    S.steps=0;clearDivisorInput();clearFeedback();clearChain();
-    $.roundValue.textContent=S.round;updateProgress();
-
-    var fr=generateFraction(S.level);
-    S.currentNum=fr.num;S.currentDen=fr.den;S.originalGCD=fr.pgcd;
-    S.originalNum=fr.num;S.originalDen=fr.den;
-
-    addChainFraction(fr.num,fr.den,false);
-    setNumpadEnabled(true);
-    startHintTimer();
-}
-
-function submitDivisor(){
-    if(S.animating)return;
-    clearHintTimer();clearHintState();
-
-    var raw=S.divisorInput.trim(),d=parseInt(raw,10);
-    if(!raw||isNaN(d)){
-        shakeDivisor();showFeedback('Entre un nombre !','error',2000);SFX.error();return;
-    }
-    if(d<2){
-        shakeDivisor();showFeedback('Le diviseur doit \u00eatre \u2265 2','error',2200);SFX.error();clearDivisorInput();return;
-    }
-    if(S.currentNum%d!==0||S.currentDen%d!==0){
-        shakeDivisor();
-        showFeedback(d+' ne divise pas les deux termes','error',2500);
-        SFX.error();resetCombo();clearDivisorInput();startHintTimer();return;
-    }
-
-    SFX.click();
-    var qN=S.currentNum/d,qD=S.currentDen/d;
-    S.steps++;clearDivisorInput();
-    animateStep(d,qN,qD);
-}
-
-function endRound(isPerfect){
-    clearHintTimer();setNumpadEnabled(false);
-    if(isPerfect){S.perfectCount++;addScore(300);incCombo();showFeedback('PERFECT !','perfect');SFX.perfect()}
-    else{addScore(100);incCombo();showFeedback('Bravo !','success');SFX.success()}
-
-    S.roundResults.push({
-        chain:S.currentChainSteps.slice(),
-        perfect:isPerfect
-    });
-    updateProgress();
-    setTimeout(function(){clearFeedback();nextRound()},ANIM.NEXT);
-}
-
-function endGame(){
-    showScreen('resultScreen');SFX.levelUp();
-    buildCertificate();
-    saveHS(S.level,S.score);
-}
-
-function shakeDivisor(){
-    $.divisorDisplay.classList.remove('shake');void $.divisorDisplay.offsetWidth;$.divisorDisplay.classList.add('shake');
-}
-
-/* ========== CERTIFICATE ========== */
-function buildCertificate(){
-    $.finalScore.textContent=S.score;
-
-    /* Student info */
-    var nameStr=S.studentName||'&Eacute;l&egrave;ve';
-    var classStr=S.studentClass?(' &mdash; '+S.studentClass):'';
-    $.certStudent.innerHTML='<strong>'+escHtml(S.studentName||'\u00c9l\u00e8ve')+'</strong>'+escHtml(S.studentClass?' \u2014 '+S.studentClass:'');
-
-    /* Date */
-    var now=new Date();
-    var dd=String(now.getDate()).padStart(2,'0');
-    var mm=String(now.getMonth()+1).padStart(2,'0');
-    $.certDate.textContent=dd+'/'+mm+'/'+now.getFullYear();
-
-    /* Stars */
-    var sc=1;if(S.score>=800)sc=2;if(S.score>=1500||S.perfectCount>=TOTAL_ROUNDS)sc=3;
-    var sh='';for(var i=0;i<3;i++){var e=i<sc?' earned':'';var dl=i<sc?' style="animation-delay:'+i*.2+'s"':'';sh+='<span class="star'+e+'"'+dl+'>&#9733;</span>'}
-    $.certStars.innerHTML=sh;
-
-    $.certBadge.textContent=sc===3?'\ud83c\udfc6':sc===2?'\ud83c\udf1f':'\u2705';
-    $.certTitle.textContent=sc===3?'Exceptionnel !':sc===2?'Bien jou\u00e9 !':'Termin\u00e9 !';
-
-    /* Stats */
-    var ln=['','D\u00e9butant','Expert','L\u00e9gende'];
-    $.certStats.innerHTML=
-        '<div>Niveau : <span class="stat-hl">'+ln[S.level]+'</span></div>'+
-        '<div>Combo max : <span class="stat-hl">x'+S.maxCombo+'</span></div>'+
-        '<div>Perfect : <span class="stat-hl">'+S.perfectCount+'/'+TOTAL_ROUNDS+'</span></div>';
-
-    /* Chains recap */
-    var recap=$.chainsRecap;
-    /* Remove old chain cards but keep the title */
-    while(recap.children.length>1)recap.removeChild(recap.lastChild);
-
-    for(var r=0;r<S.roundResults.length;r++){
-        var res=S.roundResults[r];
-        var card=document.createElement('div');
-        card.className='mini-chain-card';
-        var status=document.createElement('span');
-        status.className='mini-chain-status';
-        status.textContent=res.perfect?'\u2b50':'\u2705';
-        card.appendChild(status);
-        var mc=buildMiniChain(res.chain);
-        card.appendChild(mc);
-        recap.appendChild(card);
-    }
-}
-
-function buildMiniChain(steps){
-    var container=document.createElement('div');
-    container.className='mini-chain';
-    for(var i=0;i<steps.length;i++){
-        if(i>0){
-            var eq=document.createElement('div');
-            eq.className='chain-eq';eq.textContent='=';
-            container.appendChild(eq);
-        }
-        var step=steps[i];
-        if(step.type==='frac'){
-            var frac=document.createElement('div');
-            frac.className='chain-frac'+(step.final?' irreducible':'');
-            frac.innerHTML='<div class="cf-num">'+step.num+'</div><div class="cf-bar"></div><div class="cf-den">'+step.den+'</div>';
-            container.appendChild(frac);
-        }else if(step.type==='decomp'){
-            var frac2=document.createElement('div');
-            frac2.className='chain-frac';
-            frac2.innerHTML=
-                '<div class="cf-num"><span class="cf-quot">'+step.qNum+'</span><span class="cf-times">&times;</span><span class="cf-factor struck">'+step.factor+'</span></div>'+
-                '<div class="cf-bar"></div>'+
-                '<div class="cf-den"><span class="cf-quot">'+step.qDen+'</span><span class="cf-times">&times;</span><span class="cf-factor struck">'+step.factor+'</span></div>';
-            container.appendChild(frac2);
-        }
-    }
-    return container;
-}
-
-function escHtml(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
-
-/* ========== HIGH SCORES ========== */
-function saveHS(lv,sc){try{var d=JSON.parse(localStorage.getItem('fs_hs')||'{}');if(!d[lv]||sc>d[lv]){d[lv]=sc;localStorage.setItem('fs_hs',JSON.stringify(d))}}catch(e){}}
-function loadHS(){
-    try{var d=JSON.parse(localStorage.getItem('fs_hs')||'{}');var nm={1:'D\u00e9butant',2:'Expert',3:'L\u00e9gende'};var h='',has=false;
-    for(var l=1;l<=3;l++)if(d[l]){has=true;h+='<div>'+nm[l]+' : <span class="hs-value">'+d[l]+'</span></div>'}
-    if(has)$.highScores.innerHTML='<div style="margin-bottom:3px;font-weight:700;color:var(--accent)">Meilleurs scores</div>'+h}catch(e){}
-}
-
-/* ========== STUDENT INFO (localStorage) ========== */
-function loadStudentInfo(){
-    try{
-        var info=JSON.parse(localStorage.getItem('fs_student')||'{}');
-        if(info.name)$.studentName.value=info.name;
-        if(info.classe)$.studentClass.value=info.classe;
-    }catch(e){}
-}
-function saveStudentInfo(){
-    try{localStorage.setItem('fs_student',JSON.stringify({name:S.studentName,classe:S.studentClass}))}catch(e){}
-}
-
-/* ========== EVENTS ========== */
-function bind(){
-    /* Level cards */
-    for(var i=0;i<$.levelCards.length;i++){
-        (function(c){
-            c.addEventListener('click',function(){
-                for(var j=0;j<$.levelCards.length;j++){$.levelCards[j].classList.remove('selected')}
-                c.classList.add('selected');
-                S.level=parseInt(c.getAttribute('data-level'),10);
-                SFX.click();
-            });
-        })($.levelCards[i]);
-    }
-
-    /* Play */
-    $.playBtn.addEventListener('click',function(){
-        S.studentName=$.studentName.value.trim();
-        S.studentClass=$.studentClass.value.trim();
-        saveStudentInfo();
-        SFX.click();startGame();
-    });
-
-    /* Numpad */
-    for(var k=0;k<$.numpadBtns.length;k++){
-        (function(btn){
-            btn.addEventListener('click',function(){
-                if(S.animating)return;
-                var digit=btn.getAttribute('data-digit');
-                var action=btn.getAttribute('data-action');
-                if(digit!==null){SFX.click();appendDigit(digit)}
-                else if(action==='clear'){SFX.click();clearDivisorInput()}
-                else if(action==='validate'){submitDivisor()}
-            });
-        })($.numpadBtns[k]);
-    }
-
-    /* Replay / Menu */
-    $.replayBtn.addEventListener('click',function(){SFX.click();startGame()});
-    $.menuBtn.addEventListener('click',function(){SFX.click();showScreen('welcomeScreen');loadHS()});
-
-    /* Help */
-    $.helpBtn.addEventListener('click',function(){$.helpModal.classList.add('open')});
-    $.closeHelp.addEventListener('click',function(){$.helpModal.classList.remove('open')});
-    $.modalOverlay.addEventListener('click',function(){$.helpModal.classList.remove('open')});
-
-    /* Sound */
-    $.soundBtn.addEventListener('click',function(){S.soundEnabled=!S.soundEnabled;$.soundIcon.innerHTML=S.soundEnabled?'&#128266;':'&#128264;'});
-
-    /* Keyboard fallback (for desktop testing) */
-    document.addEventListener('keydown',function(e){
-        if(!$.gameScreen.classList.contains('active')||S.animating)return;
-        if(e.key>='0'&&e.key<='9'){appendDigit(e.key);SFX.click()}
-        else if(e.key==='Enter'){e.preventDefault();submitDivisor()}
-        else if(e.key==='Backspace'||e.key==='Delete'){clearDivisorInput()}
-    });
-}
-
-/* ========== PWA ========== */
-function regSW(){if('serviceWorker'in navigator)navigator.serviceWorker.register('service-worker.js').catch(function(){})}
-
-/* ========== INIT ========== */
-document.addEventListener('DOMContentLoaded',function(){cacheDom();bind();loadStudentInfo();loadHS();regSW()});
-})();
-</script>
+<p id="storageNotice" role="status" hidden></p>
+<script src="rules.js?v=1.1.0"></script>
+<script src="game.js?v=1.1.0"></script>
 </body>
 </html>
